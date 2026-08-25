@@ -1,0 +1,6 @@
+{
+  "name": "electron-hx-runtime-proof",
+  "private": true,
+  "type": "module",
+  "main": "harness.mjs"
+}

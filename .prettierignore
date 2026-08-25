@@ -1,0 +1,3 @@
+# Beads rewrites these generated records to its own canonical bytes.
+.beads/config.yaml
+.beads/metadata.json

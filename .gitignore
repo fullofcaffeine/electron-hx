@@ -1,0 +1,12 @@
+.DS_Store
+.audit/
+build/
+node_modules/
+*.tsbuildinfo
+
+# Beads stores its database outside Git objects.
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

@@ -1,0 +1,14 @@
+{
+  "name": "electron-hx",
+  "url": "https://github.com/fullofcaffeine/electron-hx",
+  "license": "Proprietary",
+  "tags": ["electron", "extern", "genes", "haxe", "typescript"],
+  "description": "Typed Haxe externs for a closed Electron host boundary.",
+  "version": "0.1.0",
+  "releasenote": "Extract the closed GameCarry-proven Electron extern surface.",
+  "contributors": ["fullofcaffeine"],
+  "classPath": "src",
+  "dependencies": {
+    "genes-ts": "1.39.0"
+  }
+}
