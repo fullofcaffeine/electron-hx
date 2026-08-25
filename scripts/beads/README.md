@@ -1,9 +1,14 @@
 # Beads commands
 
-Use `scripts/beads/bd.sh` for every Beads command. The wrapper validates the
-reviewed client before it opens or changes the database.
+Use `scripts/beads/bd.sh` for every Beads command. The wrapper requires the
+exact client identity and a successful native read-only database open before a
+write.
 Agents must pass `--actor electron-hx-agent` for writes and use a role-based Git
 author email. Do not copy an ambient identity into durable coordination data.
+
+The repository toolchain pin and the operator environment own executable
+acquisition. The wrapper detects compatibility and schema skew. It is not a
+binary package manager or a defense against an operator-selected counterfeit.
 
 Run the preflight first:
 

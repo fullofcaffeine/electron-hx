@@ -38,11 +38,12 @@ async function runProof() {
     installRuntimeIpc();
     const utilityResultPromise = withTimeout(
       new Promise((resolve, reject) => {
-        startUtilityProof(workerPath, request, resolve, (code) => {
-          reject(
-            new Error(`utility process exited before its response: ${code}`),
-          );
-        });
+        startUtilityProof(
+          workerPath,
+          request,
+          (response, exitCode) => resolve({ response, exitCode }),
+          (reason) => reject(new Error(reason)),
+        );
       }),
       "utility process proof",
     );
@@ -63,14 +64,27 @@ async function runProof() {
 
     const bridgeResult = await withTimeout(
       window.webContents.executeJavaScript(
-        `globalThis.electronHxProof.roundTrip(${JSON.stringify(request)})`,
+        `(() => {
+          const bridge = globalThis.electronHxProof;
+          let dispose = () => {};
+          const event = new Promise((resolve) => {
+            dispose = bridge.onEvent(resolve);
+          });
+          return Promise.all([
+            bridge.roundTrip(${JSON.stringify(request)}),
+            event,
+          ]).then(([reply, eventValue]) => ({ reply, eventValue }))
+            .finally(() => dispose());
+        })()`,
       ),
-      "context bridge and IPC proof",
+      "context bridge, IPC reply, and IPC event proof",
     );
     const utilityResult = await utilityResultPromise;
 
-    assert.deepEqual(bridgeResult, request);
-    assert.deepEqual(utilityResult, request);
+    assert.deepEqual(bridgeResult.reply, request);
+    assert.deepEqual(bridgeResult.eventValue, request);
+    assert.deepEqual(utilityResult.response, request);
+    assert.equal(Number.isInteger(utilityResult.exitCode), true);
     assert.equal(
       await window.webContents.executeJavaScript(
         "globalThis.electronHxProof.schemaVersion",

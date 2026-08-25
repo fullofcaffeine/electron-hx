@@ -41,7 +41,12 @@ test("the runtime fixture keeps raw IPC behind the preload", async () => {
   assert.match(main, /export function installRuntimeIpc\(\): void/);
   assert.match(
     main,
-    /export function startUtilityProof\(modulePath: string, request: unknown, onResponse: \(\(arg0: unknown\) => void\), onEarlyExit: \(\(arg0: number\) => void\)\): void/,
+    /export function startUtilityProof\(modulePath: string, request: unknown, onComplete: \(\(arg0: unknown, arg1: number\) => void\), onFailure: \(\(arg0: string\) => void\)\): void/,
+  );
+  assert.match(main, /if \(!worker\.kill\(\)\)/);
+  assert.match(
+    main,
+    /worker\.on\("exit",[\s\S]*onComplete\(receivedResponse, code\)/,
   );
   assert.match(preload, /contextBridge\.exposeInMainWorld\("electronHxProof"/);
   assert.match(
@@ -50,8 +55,14 @@ test("the runtime fixture keeps raw IPC behind the preload", async () => {
   );
   assert.match(
     preload,
-    /ipcRenderer\.removeListener\(PreloadProof_Fields_\.EVENT_CHANNEL, ignoredEvent\)/,
+    /ipcRenderer\.on\(PreloadProof_Fields_\.EVENT_CHANNEL, wrapped\)/,
   );
+  assert.match(preload, /listener\(value\)/);
+  assert.match(
+    preload,
+    /ipcRenderer\.removeListener\(PreloadProof_Fields_\.EVENT_CHANNEL, wrapped\)/,
+  );
+  assert.doesNotMatch(preload, /listener\(_event/);
   assert.match(worker, /UtilityProcessRuntime\.parentPort/);
 
   for (const output of [main, preload, worker]) {

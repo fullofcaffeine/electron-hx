@@ -52,4 +52,6 @@ test("the real Electron proof uses the secure renderer baseline", async () => {
   assert.match(harness, /contextIsolation: true/);
   assert.match(harness, /nodeIntegration: false/);
   assert.match(harness, /sandbox: true/);
+  assert.match(harness, /bridgeResult\.eventValue/);
+  assert.match(harness, /utilityResult\.exitCode/);
 });

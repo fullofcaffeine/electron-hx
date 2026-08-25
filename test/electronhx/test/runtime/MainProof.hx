@@ -11,6 +11,14 @@ import genes.ts.Unknown;
 final IPC_CHANNEL = "electron-hx.runtime.round-trip@1";
 final EVENT_CHANNEL = "electron-hx.runtime.event@1";
 
+enum abstract UtilityProofState(Int) {
+  final WaitingForSpawn = 0;
+  final WaitingForResponse = 1;
+  final WaitingForExit = 2;
+  final Complete = 3;
+  final Failed = 4;
+}
+
 /** Install one neutral round-trip handler after Electron reports ready. */
 @:expose("installRuntimeIpc")
 @:genes.moduleFunction("installRuntimeIpc")
@@ -24,29 +32,52 @@ function installRuntimeIpc():Void {
   });
 }
 
-/** Start one utility worker and report its first native response. */
+/** Prove one spawn, response, successful kill request, and observed exit. */
 @:expose("startUtilityProof")
 @:genes.moduleFunction("startUtilityProof")
 function startUtilityProof(
   modulePath:String,
   request:Unknown,
-  onResponse:Unknown->Void,
-  onEarlyExit:Int->Void
+  onComplete:(Unknown, Int)->Void,
+  onFailure:String->Void
 ):Void {
   final worker:UtilityProcess = UtilityProcessHost.fork(modulePath);
-  var settled = false;
+  var state = UtilityProofState.WaitingForSpawn;
+  var receivedResponse = request;
 
-  worker.onMessage(UtilityProcessMessageEvent.Message, response -> {
-    settled = true;
-    worker.kill();
-    onResponse(response);
+  function fail(reason:String):Void {
+    if (state != UtilityProofState.Complete && state != UtilityProofState.Failed) {
+      state = UtilityProofState.Failed;
+      onFailure(reason);
+    }
+  }
+
+  worker.onMessage(UtilityProcessMessageEvent.Message, message -> {
+    if (state != UtilityProofState.WaitingForResponse) {
+      fail("utility process emitted an out-of-order or duplicate response");
+    } else {
+      state = UtilityProofState.WaitingForExit;
+      receivedResponse = message;
+      if (!worker.kill())
+        fail("utility process rejected the kill request");
+    }
   });
   worker.onExit(UtilityProcessExitEvent.Exit, code -> {
-    if (!settled)
-      onEarlyExit(code);
+    if (state != UtilityProofState.WaitingForExit) {
+      fail("utility process exited before a response or more than once");
+    } else {
+      state = UtilityProofState.Complete;
+      onComplete(receivedResponse, code);
+    }
   });
-  worker.onSpawn(UtilityProcessSpawnEvent.Spawn, () ->
-    worker.postMessage(request));
+  worker.onSpawn(UtilityProcessSpawnEvent.Spawn, () -> {
+    if (state != UtilityProofState.WaitingForSpawn) {
+      fail("utility process emitted spawn more than once");
+    } else {
+      state = UtilityProofState.WaitingForResponse;
+      worker.postMessage(request);
+    }
+  });
 }
 
 /** Runtime composition is called by the native Electron test harness. */

@@ -9,11 +9,20 @@ owner authorized this private extraction through GameCarry Bead `gc-ea7.1`.
 - Revision: `0cddfd7b8a985749127fb93ba22cf11714036078`
 - Path: `packages/electron-hx`
 - Git tree: `1f01c8a8f45406181be409417dd769d6ed4a2b84`
-- Git archive SHA-256: `5662ef992c9680ca72b0f50af6a2c722448cc5bfec7b786b0d1168bcc2c82c7b`
+- Reproducible Git archive SHA-256: `c4dd22e7888a1c5de0cf0516b46c004722147f45f07f7e602ad24f098fa7d8b5`
 - Package: `@gamecarry/electron-hx` version `0.0.0`, private
 - Source license: no license grant pending owner selection
 
 The extraction keeps the five source modules byte-identical:
+
+From the GameCarry repository, this command reproduces the archive digest:
+
+```sh
+git archive --format=tar 0cddfd7b8a985749127fb93ba22cf11714036078 packages/electron-hx
+```
+
+The archive retains the `packages/electron-hx/` prefix. Git takes its file
+times from the named commit, so repeated archives have the same bytes.
 
 | Source file                                | SHA-256                                                            |
 | ------------------------------------------ | ------------------------------------------------------------------ |

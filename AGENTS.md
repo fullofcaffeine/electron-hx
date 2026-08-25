@@ -23,12 +23,15 @@ scripts/beads/bd.sh bootstrap --actor electron-hx-agent
 scripts/beads/bd.sh check
 ```
 
-The first command validates the reviewed client. The bootstrap command recovers
-the repository database. Never use a bare `bd` command in this repository.
+The first command requires the exact client identity and a successful native
+read-only database open. The bootstrap command recovers the repository
+database. Never use a bare `bd` command in this repository.
 For every agent write, pass `--actor electron-hx-agent` and use a role-based
 Git author email. Do not let ambient personal identity become Beads metadata.
 The bootstrap actor flag follows the subcommand because the wrapper must select
 the no-database recovery route before it forwards Beads arguments.
+The repository toolchain pin and the operator environment own executable
+acquisition. The wrapper is a compatibility gate, not a binary package manager.
 
 ## Ownership
 

@@ -26,10 +26,10 @@ channels, codecs, authorization, window policy, storage, and lifecycle.
 
 ## Install from an accepted revision
 
-Add an exact Git revision through Lix:
+Use an authenticated SSH identity and add an exact Git revision through Lix:
 
 ```sh
-lix install gh://github.com/fullofcaffeine/electron-hx#<accepted-commit>
+lix install git:git@github.com:/fullofcaffeine/electron-hx#<accepted-commit>
 ```
 
 Then add the library to a Haxe build:
