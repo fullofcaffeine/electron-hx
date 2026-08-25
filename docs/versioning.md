@@ -1,0 +1,33 @@
+# Version and release policy
+
+electron-hx uses semantic versions. The library stays before version 1.0 until
+two consumers complete migration and one additive API change passes review.
+
+## Compatibility
+
+- A patch release corrects documentation, tests, or behavior without changing
+  an authored Haxe type.
+- A minor release can add an Electron API or change a pre-1.0 Haxe type.
+- Every API addition needs a real consumer and focused native evidence.
+- Each release states the exact supported Electron and Genes versions.
+
+The first package version is `electron-hx` `0.1.0`. It supports Electron
+43.3.0 and Genes 1.39.0 at the revision in `docs/provenance.md`.
+
+## Release admission
+
+A release needs all of this evidence on one unchanged commit:
+
+1. Haxe compilation passes with the pinned Genes revision.
+2. Strict TypeScript checking passes with `skipLibCheck` disabled.
+3. Generated-output tests prove exact imports and `unknown` boundaries.
+4. A real Electron process proves each admitted native API family with context
+   isolation and renderer sandboxing enabled and Node integration disabled.
+5. A clean checkout recovers dependencies and passes `pnpm check`.
+6. The pull request records agent ownership and exact local evidence.
+
+Tag the accepted merge as `v<version>`. Consumers must pin the merge commit,
+not a feature branch or a mutable branch name.
+
+Do not remove the GameCarry incubator until GameCarry and Caffeine both pin the
+accepted replacement.

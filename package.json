@@ -1,0 +1,41 @@
+{
+  "name": "electron-hx",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": "22.22.0",
+    "pnpm": "10.13.1"
+  },
+  "scripts": {
+    "build": "pnpm clean && pnpm build:types && pnpm build:runtime",
+    "build:runtime": "esbuild build/generated/runtime-main/index.ts --bundle --platform=node --format=esm --external:electron --sourcemap --outfile=build/runtime/main.mjs && esbuild build/generated/runtime-preload/index.ts --bundle --platform=node --format=cjs --external:electron --sourcemap --outfile=build/runtime/preload.cjs && esbuild build/generated/runtime-worker/index.ts --bundle --platform=node --format=cjs --external:electron --sourcemap --outfile=build/runtime/worker.cjs",
+    "build:types": "haxe build.hxml && haxe test/runtime/main.hxml && haxe test/runtime/preload.hxml && haxe test/runtime/worker.hxml && tsc -p tsconfig.json",
+    "check": "pnpm toolchain:check && pnpm test",
+    "clean": "node scripts/clean.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "postinstall": "lix download",
+    "test": "pnpm build && pnpm test:source && pnpm test:generated && pnpm test:electron && pnpm format:check",
+    "test:electron": "electron test/runtime",
+    "test:generated": "node --test test/generated-output.test.mjs",
+    "test:source": "node --test test/source-boundary.test.mjs",
+    "toolchain:check": "node scripts/check-toolchain.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "electron": "43.3.0",
+    "esbuild": "0.28.2",
+    "lix": "15.12.4",
+    "prettier": "3.6.2",
+    "typescript": "5.5.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  }
+}

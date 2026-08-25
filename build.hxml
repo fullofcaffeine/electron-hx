@@ -1,0 +1,10 @@
+-lib genes-ts
+-cp src
+-cp test
+--main electronhx.test.BuildMain
+
+# This compile contract covers only the neutral Electron extern surface.
+-js build/generated/compile/index.ts
+-D genes.ts
+-D genes.ts.no_extension
+-dce full
