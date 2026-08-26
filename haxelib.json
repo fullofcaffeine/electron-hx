@@ -4,8 +4,8 @@
   "license": "Proprietary",
   "tags": ["electron", "extern", "genes", "haxe", "typescript"],
   "description": "Typed Haxe externs for a closed Electron host boundary.",
-  "version": "0.1.0",
-  "releasenote": "Extract the closed GameCarry-proven Electron extern surface.",
+  "version": "0.1.1",
+  "releasenote": "Accept the reviewed clean-checkout Beads permission notice before bootstrap.",
   "contributors": ["fullofcaffeine"],
   "classPath": "src",
   "dependencies": {

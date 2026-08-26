@@ -32,8 +32,12 @@ ACTUAL_VERSION=$(printf '%s\n' "$VERSION_OUTPUT" | tail -n 1)
 VERSION_PREAMBLE=$(printf '%s\n' "$VERSION_OUTPUT" | sed '$d')
 
 if [ -n "$VERSION_PREAMBLE" ]; then
-  WARNING_PREFIX="Warning: $WORKTREE_ROOT/.beads has permissions "
-  WARNING_SUFFIX=" (recommended: 0700). Run: chmod 700 $WORKTREE_ROOT/.beads"
+  WARNING_DIRECTORY=$(CDPATH= cd -- "$WORKTREE_ROOT/.beads" 2>/dev/null && pwd -P) || {
+    echo "electron-hx-beads: unable to resolve the coordination directory" >&2
+    exit 2
+  }
+  WARNING_PREFIX="Warning: $WARNING_DIRECTORY has permissions "
+  WARNING_SUFFIX=" (recommended: 0700). Run: chmod 700 $WARNING_DIRECTORY"
   case "$VERSION_PREAMBLE" in
     "$WARNING_PREFIX"0[0-7][0-7][0-7]"$WARNING_SUFFIX") ;;
     *)

@@ -1,6 +1,6 @@
 {
   "name": "electron-hx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -21,7 +21,7 @@
     "test": "pnpm build && pnpm test:source && pnpm test:generated && pnpm test:electron && pnpm format:check",
     "test:electron": "electron test/runtime",
     "test:generated": "node --test test/generated-output.test.mjs",
-    "test:source": "node --test test/source-boundary.test.mjs",
+    "test:source": "node --test test/source-boundary.test.mjs test/beads-wrapper.test.mjs",
     "toolchain:check": "node scripts/check-toolchain.mjs"
   },
   "devDependencies": {
