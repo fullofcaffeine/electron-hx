@@ -1,15 +1,82 @@
 package electronhx.test.runtime;
 
+import electronhx.app.App;
+import electronhx.app.App.AppPathName;
 import electronhx.ipc.IpcMain;
 import electronhx.utility.UtilityProcess;
 import electronhx.utility.UtilityProcess.UtilityProcessExitEvent;
 import electronhx.utility.UtilityProcess.UtilityProcessHost;
 import electronhx.utility.UtilityProcess.UtilityProcessMessageEvent;
 import electronhx.utility.UtilityProcess.UtilityProcessSpawnEvent;
+import electronhx.window.BrowserWindow;
+import electronhx.window.BrowserWindow.WebContentsNavigationEventName;
+import electronhx.window.BrowserWindow.WindowOpenAction;
 import genes.ts.Unknown;
 
 final IPC_CHANNEL = "electron-hx.runtime.round-trip@1";
 final EVENT_CHANNEL = "electron-hx.runtime.event@1";
+
+/**
+  Enable Electron sandboxing before the native application becomes ready.
+**/
+@:expose("prepareWindowProof")
+@:genes.moduleFunction("prepareWindowProof")
+function prepareWindowProof():Void {
+  App.enableSandbox();
+}
+
+/**
+  Prove App and BrowserWindow against one local file and denied navigation.
+**/
+@:expose("startWindowProof")
+@:genes.moduleFunction("startWindowProof")
+function startWindowProof(
+  rendererPath:String,
+  onComplete:(String, Bool, Bool, Bool)->Void,
+  onFailure:String->Void
+):Void {
+  App.whenReady().then(_ -> {
+    final userDataAvailable = App.getPath(AppPathName.UserData).length > 0;
+    final initialWindowCount = BrowserWindow.getAllWindows().length;
+    var windowOpenHandlerInvoked = false;
+    final window = new BrowserWindow({
+      show: false,
+      webPreferences: {
+        contextIsolation: true,
+        nodeIntegration: false,
+        nodeIntegrationInWorker: false,
+        nodeIntegrationInSubFrames: false,
+        sandbox: true,
+        webSecurity: true,
+        allowRunningInsecureContent: false,
+        experimentalFeatures: false,
+        webviewTag: false
+      }
+    });
+    window.webContents.setWindowOpenHandler(_details -> {
+      windowOpenHandlerInvoked = true;
+      return {action: WindowOpenAction.Deny};
+    });
+    window.webContents.onNavigation(
+      WebContentsNavigationEventName.WillNavigate,
+      (event, url) -> {
+        if (url.indexOf("file:") != 0) event.preventDefault();
+      }
+    );
+    window.loadFile(rendererPath).then(_ -> {
+      haxe.Timer.delay(() -> {
+        final currentUrl = window.webContents.getURL();
+        final windowCountContained = BrowserWindow.getAllWindows().length == initialWindowCount + 1;
+        if (!window.isDestroyed()) window.destroy();
+        if (currentUrl.indexOf("file:") == 0) {
+          onComplete(currentUrl, userDataAvailable, windowOpenHandlerInvoked, windowCountContained);
+        } else {
+          onFailure("the BrowserWindow escaped its local renderer");
+        }
+      }, 100);
+    });
+  });
+}
 
 enum abstract UtilityProofState(Int) {
   final WaitingForSpawn = 0;

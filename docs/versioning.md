@@ -17,6 +17,12 @@ The first package version is `electron-hx` `0.1.0`. It supports Electron
 Version `0.1.1` corrects the clean-checkout Beads preflight. It does not change
 an authored Haxe type or the supported Electron and Genes versions.
 
+Version `0.2.0` adds exact `app`, `BrowserWindow`, and bounded `WebContents`
+externs for the Caffeine second consumer. The library conformance gate remains
+pinned to Electron `43.3.0` and Genes `1.39.0`. Before adoption, Caffeine must
+separately prove this release with its Genes `1.49.0` pin. The release does not
+add protocol, session, shell, storage, path, URL, or product policy.
+
 ## Release admission
 
 A release needs all of this evidence on one unchanged commit:

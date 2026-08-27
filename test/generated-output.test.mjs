@@ -13,7 +13,7 @@ test("the compile contract emits exact Electron imports and unknown values", asy
 
   assert.match(
     entry,
-    /import \{contextBridge, ipcMain, ipcRenderer, utilityProcess\} from "electron"/,
+    /import \{app, BrowserWindow, contextBridge, ipcMain, ipcRenderer, utilityProcess\} from "electron"/,
   );
   assert.match(entry, /import \* as UtilityProcessRuntime from "node:process"/);
   assert.match(
@@ -24,6 +24,13 @@ test("the compile contract emits exact Electron imports and unknown values", asy
     entry,
     /const parent: import\('electron'\)\.ParentPort = UtilityProcessRuntime\.parentPort/,
   );
+  assert.match(entry, /app\.getPath\("userData"\)/);
+  assert.match(entry, /new BrowserWindow\(/);
+  assert.match(entry, /contextIsolation": true/);
+  assert.match(entry, /nodeIntegration": false/);
+  assert.match(entry, /sandbox": true/);
+  assert.match(entry, /setWindowOpenHandler/);
+  assert.match(entry, /\.on\("will-navigate"/);
   assert.doesNotMatch(entry, /\bany\b|unsafeCast|gamecarry|caffeine/i);
 });
 
@@ -39,6 +46,20 @@ test("the runtime fixture keeps raw IPC behind the preload", async () => {
   );
 
   assert.match(main, /export function installRuntimeIpc\(\): void/);
+  assert.match(main, /export function prepareWindowProof\(\): void/);
+  assert.match(main, /app\.enableSandbox\(\)/);
+  assert.match(
+    main,
+    /export function startWindowProof\(rendererPath: string, onComplete:/,
+  );
+  assert.match(main, /app\.whenReady\(\)/);
+  assert.match(main, /app\.getPath\("userData"\)/);
+  assert.match(main, /new BrowserWindow\(/);
+  assert.match(main, /setWindowOpenHandler/);
+  assert.match(main, /windowOpenHandlerInvoked = true/);
+  assert.match(main, /BrowserWindow\.getAllWindows\(\)\.length/);
+  assert.match(main, /event\.preventDefault\(\)/);
+  assert.match(main, /\.loadFile\(rendererPath\)/);
   assert.match(
     main,
     /export function startUtilityProof\(modulePath: string, request: unknown, onComplete: \(\(arg0: unknown, arg1: number\) => void\), onFailure: \(\(arg0: string\) => void\)\): void/,

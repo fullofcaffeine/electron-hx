@@ -57,3 +57,16 @@ GameCarry introduced the source in three commits:
 The repository bootstrap and neutral runtime fixture are extraction changes.
 They are not part of the accepted GameCarry subtree. GameCarry product policy
 and native application composition remain in GameCarry.
+
+## Caffeine second-consumer addition
+
+Caffeine task `cafetera-4vzs.37.4` and electron-hx task `ehx-8dw` justify the
+additive 0.2 surface. The consumer baseline is Caffeine commit
+`8d86c4e3c9135ccd13c5958ce9da17115656385e`. Its Haxe-owned desktop tracer needs
+Electron application readiness, the private user-data root, one sandboxed
+window, local renderer loading, and explicit navigation denial.
+
+The new externs are authored in this repository. They are not copied from
+GameCarry or Caffeine. Electron `43.3.0` declarations remain the native API
+authority. Caffeine owns every path, URL, option value, lifecycle decision,
+storage rule, IPC contract, and user-facing behavior.

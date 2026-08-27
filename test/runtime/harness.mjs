@@ -5,6 +5,8 @@ import { app, BrowserWindow } from "electron";
 
 import {
   installRuntimeIpc,
+  prepareWindowProof,
+  startWindowProof,
   startUtilityProof,
 } from "../../build/runtime/main.mjs";
 
@@ -14,10 +16,18 @@ const preloadPath = fileURLToPath(
 const workerPath = fileURLToPath(
   new URL("../../build/runtime/worker.cjs", import.meta.url),
 );
+const rendererPath = fileURLToPath(new URL("./window.html", import.meta.url));
 const request = {
   schemaVersion: "electron-hx.runtime-request@1",
   sequence: 7,
 };
+
+prepareWindowProof();
+
+process.on("unhandledRejection", (problem) => {
+  console.error(problem);
+  app.exit(1);
+});
 
 function withTimeout(promise, label) {
   let timeout;
@@ -80,11 +90,36 @@ async function runProof() {
       "context bridge, IPC reply, and IPC event proof",
     );
     const utilityResult = await utilityResultPromise;
-
+    const windowResult = await withTimeout(
+      new Promise((resolve, reject) => {
+        startWindowProof(
+          rendererPath,
+          (
+            currentUrl,
+            userDataAvailable,
+            windowOpenHandlerInvoked,
+            windowCountContained,
+          ) =>
+            resolve({
+              currentUrl,
+              userDataAvailable,
+              windowOpenHandlerInvoked,
+              windowCountContained,
+            }),
+          (reason) => reject(new Error(reason)),
+        );
+      }),
+      "App and BrowserWindow proof",
+    );
     assert.deepEqual(bridgeResult.reply, request);
     assert.deepEqual(bridgeResult.eventValue, request);
     assert.deepEqual(utilityResult.response, request);
     assert.equal(Number.isInteger(utilityResult.exitCode), true);
+    assert.equal(windowResult.currentUrl.startsWith("file:"), true);
+    assert.equal(windowResult.currentUrl.includes("example.com"), false);
+    assert.equal(windowResult.userDataAvailable, true);
+    assert.equal(windowResult.windowOpenHandlerInvoked, true);
+    assert.equal(windowResult.windowCountContained, true);
     assert.equal(
       await window.webContents.executeJavaScript(
         "globalThis.electronHxProof.schemaVersion",
@@ -93,7 +128,7 @@ async function runProof() {
     );
 
     process.stdout.write(
-      "Real Electron bridge, IPC, utility process, and parent port passed.\n",
+      "Real Electron App, BrowserWindow, bridge, IPC, utility process, and parent port passed.\n",
     );
   } finally {
     if (window && !window.isDestroyed()) {
