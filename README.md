@@ -6,6 +6,8 @@ policy.
 
 The library contains exact externs for these APIs:
 
+- `app`
+- `BrowserWindow` and bounded `WebContents` window-policy operations
 - `contextBridge`
 - `ipcMain`
 - `ipcRenderer`
@@ -17,12 +19,15 @@ message before trusted application code reads it.
 
 ## Boundary
 
-The library lets a preload expose a closed API. It also lets Electron main and
-a utility worker exchange untrusted values through exact native calls.
+The library lets Haxe own application readiness and one native window without
+owning its policy. It lets a preload expose a closed API. It also lets Electron
+main and a utility worker exchange untrusted values through exact native calls.
 
-The library does not provide a router or channel registry. It never exposes
-`ipcRenderer` to a renderer page. Each consumer owns its bridge names, fixed
-channels, codecs, authorization, window policy, storage, and lifecycle.
+The library does not provide a shell, router, protocol loader, session policy,
+or channel registry. It never exposes `ipcRenderer` to a renderer page. Each
+consumer owns its bridge names, fixed channels, codecs, authorization, files,
+URLs, window options, navigation decisions, storage, lifecycle, and user
+experience.
 
 ## Install from an accepted revision
 
@@ -51,8 +56,9 @@ pnpm check
 
 The gate compiles authored Haxe with Genes. It applies strict TypeScript
 checking and examines the generated output. A real Electron process also proves
-the bridge, IPC, utility process, and parent-port calls. The renderer proof uses
-context isolation and sandboxing with Node integration disabled.
+App readiness, a BrowserWindow with denied external navigation, the bridge,
+IPC, utility process, and parent-port calls. The renderer proof uses context
+isolation and sandboxing with Node integration disabled.
 
 Generated files stay under `build/`. They are removable and are not source.
 

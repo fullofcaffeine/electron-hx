@@ -4,8 +4,8 @@
   "license": "Proprietary",
   "tags": ["electron", "extern", "genes", "haxe", "typescript"],
   "description": "Typed Haxe externs for a closed Electron host boundary.",
-  "version": "0.1.1",
-  "releasenote": "Accept the reviewed clean-checkout Beads permission notice before bootstrap.",
+  "version": "0.2.0",
+  "releasenote": "Add exact App, BrowserWindow, and bounded WebContents externs for Haxe-owned desktop lifecycle code.",
   "contributors": ["fullofcaffeine"],
   "classPath": "src",
   "dependencies": {
