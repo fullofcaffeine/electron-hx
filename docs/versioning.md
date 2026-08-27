@@ -23,6 +23,11 @@ pinned to Electron `43.3.0` and Genes `1.39.0`. Before adoption, Caffeine must
 separately prove this release with its Genes `1.49.0` pin. The release does not
 add protocol, session, shell, storage, path, URL, or product policy.
 
+Version `0.3.0` adds only `app.getAppPath()` after Caffeine proved that a
+packaged Haxe shell cannot safely resolve its renderer from the process working
+directory. Consumers still own all path joining, renderer selection, and
+authorization policy. The conformance pins remain unchanged.
+
 ## Release admission
 
 A release needs all of this evidence on one unchanged commit:

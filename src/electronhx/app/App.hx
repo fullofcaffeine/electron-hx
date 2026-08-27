@@ -31,6 +31,7 @@ extern class AppEvent {}
 extern class App {
   static function enableSandbox():Void;
   static function whenReady():Promise<Void>;
+  static function getAppPath():String;
   static function getPath(name:AppPathName):String;
   @:native("on") static function onWindowAllClosed(
     event:AppNoArgEventName,
