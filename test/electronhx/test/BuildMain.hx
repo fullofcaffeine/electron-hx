@@ -25,6 +25,7 @@ class BuildMain {
   static function main():Void {
     App.enableSandbox();
     App.whenReady();
+    App.getAppPath();
     App.getPath(AppPathName.UserData);
     App.onActivate(AppActivateEventName.Activate, (_event, _hasVisibleWindows) -> {});
     App.onWindowAllClosed(AppNoArgEventName.WindowAllClosed, () -> {});

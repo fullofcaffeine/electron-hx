@@ -32,10 +32,11 @@ function prepareWindowProof():Void {
 @:genes.moduleFunction("startWindowProof")
 function startWindowProof(
   rendererPath:String,
-  onComplete:(String, Bool, Bool, Bool)->Void,
+  onComplete:(String, Bool, Bool, Bool, Bool)->Void,
   onFailure:String->Void
 ):Void {
   App.whenReady().then(_ -> {
+    final appPathAvailable = App.getAppPath().length > 0;
     final userDataAvailable = App.getPath(AppPathName.UserData).length > 0;
     final initialWindowCount = BrowserWindow.getAllWindows().length;
     var windowOpenHandlerInvoked = false;
@@ -69,7 +70,7 @@ function startWindowProof(
         final windowCountContained = BrowserWindow.getAllWindows().length == initialWindowCount + 1;
         if (!window.isDestroyed()) window.destroy();
         if (currentUrl.indexOf("file:") == 0) {
-          onComplete(currentUrl, userDataAvailable, windowOpenHandlerInvoked, windowCountContained);
+          onComplete(currentUrl, appPathAvailable, userDataAvailable, windowOpenHandlerInvoked, windowCountContained);
         } else {
           onFailure("the BrowserWindow escaped its local renderer");
         }

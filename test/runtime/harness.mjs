@@ -96,12 +96,14 @@ async function runProof() {
           rendererPath,
           (
             currentUrl,
+            appPathAvailable,
             userDataAvailable,
             windowOpenHandlerInvoked,
             windowCountContained,
           ) =>
             resolve({
               currentUrl,
+              appPathAvailable,
               userDataAvailable,
               windowOpenHandlerInvoked,
               windowCountContained,
@@ -117,6 +119,7 @@ async function runProof() {
     assert.equal(Number.isInteger(utilityResult.exitCode), true);
     assert.equal(windowResult.currentUrl.startsWith("file:"), true);
     assert.equal(windowResult.currentUrl.includes("example.com"), false);
+    assert.equal(windowResult.appPathAvailable, true);
     assert.equal(windowResult.userDataAvailable, true);
     assert.equal(windowResult.windowOpenHandlerInvoked, true);
     assert.equal(windowResult.windowCountContained, true);

@@ -70,3 +70,7 @@ The new externs are authored in this repository. They are not copied from
 GameCarry or Caffeine. Electron `43.3.0` declarations remain the native API
 authority. Caffeine owns every path, URL, option value, lifecycle decision,
 storage rule, IPC contract, and user-facing behavior.
+
+Task `ehx-7ko` adds the exact Electron application-root call needed to turn the
+same Caffeine tracer into a packaged app. It replaces no source and adds no
+path policy; Electron remains the native API authority.
