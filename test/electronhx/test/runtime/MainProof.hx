@@ -25,6 +25,13 @@ function prepareWindowProof():Void {
   App.enableSandbox();
 }
 
+/** Request Electron's native single-instance lock without selecting lifecycle policy. */
+@:expose("requestSingleInstanceLockProof")
+@:genes.moduleFunction("requestSingleInstanceLockProof")
+function requestSingleInstanceLockProof():Bool {
+  return App.requestSingleInstanceLock();
+}
+
 /**
   Prove App and BrowserWindow against one local file and denied navigation.
 **/

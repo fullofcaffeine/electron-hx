@@ -33,6 +33,7 @@ extern class App {
   static function whenReady():Promise<Void>;
   static function getAppPath():String;
   static function getPath(name:AppPathName):String;
+  static function requestSingleInstanceLock():Bool;
   @:native("on") static function onWindowAllClosed(
     event:AppNoArgEventName,
     listener:Void->Void

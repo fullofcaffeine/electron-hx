@@ -27,6 +27,7 @@ class BuildMain {
     App.whenReady();
     App.getAppPath();
     App.getPath(AppPathName.UserData);
+    App.requestSingleInstanceLock();
     App.onActivate(AppActivateEventName.Activate, (_event, _hasVisibleWindows) -> {});
     App.onWindowAllClosed(AppNoArgEventName.WindowAllClosed, () -> {});
 

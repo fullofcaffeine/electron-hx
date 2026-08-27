@@ -28,6 +28,11 @@ packaged Haxe shell cannot safely resolve its renderer from the process working
 directory. Consumers still own all path joining, renderer selection, and
 authorization policy. The conformance pins remain unchanged.
 
+Version `0.4.0` adds only `app.requestSingleInstanceLock()`. The library exposes
+Electron's Boolean result without deciding whether a consumer exits, focuses a
+window, forwards command-line values, or handles later instance events. The
+conformance pins remain unchanged.
+
 ## Release admission
 
 A release needs all of this evidence on one unchanged commit:

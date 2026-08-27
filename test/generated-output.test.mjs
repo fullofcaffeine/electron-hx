@@ -26,6 +26,7 @@ test("the compile contract emits exact Electron imports and unknown values", asy
   );
   assert.match(entry, /app\.getPath\("userData"\)/);
   assert.match(entry, /app\.getAppPath\(\)/);
+  assert.match(entry, /app\.requestSingleInstanceLock\(\)/);
   assert.match(entry, /new BrowserWindow\(/);
   assert.match(entry, /contextIsolation": true/);
   assert.match(entry, /nodeIntegration": false/);
@@ -56,6 +57,11 @@ test("the runtime fixture keeps raw IPC behind the preload", async () => {
   assert.match(main, /app\.whenReady\(\)/);
   assert.match(main, /app\.getPath\("userData"\)/);
   assert.match(main, /app\.getAppPath\(\)/);
+  assert.match(
+    main,
+    /export function requestSingleInstanceLockProof\(\): boolean/,
+  );
+  assert.match(main, /return app\.requestSingleInstanceLock\(\)/);
   assert.match(main, /new BrowserWindow\(/);
   assert.match(main, /setWindowOpenHandler/);
   assert.match(main, /windowOpenHandlerInvoked = true/);
