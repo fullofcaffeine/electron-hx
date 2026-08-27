@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { app, BrowserWindow } from "electron";
@@ -6,6 +10,7 @@ import { app, BrowserWindow } from "electron";
 import {
   installRuntimeIpc,
   prepareWindowProof,
+  requestSingleInstanceLockProof,
   startWindowProof,
   startUtilityProof,
 } from "../../build/runtime/main.mjs";
@@ -17,12 +22,20 @@ const workerPath = fileURLToPath(
   new URL("../../build/runtime/worker.cjs", import.meta.url),
 );
 const rendererPath = fileURLToPath(new URL("./window.html", import.meta.url));
+const secondInstancePath = fileURLToPath(
+  new URL("./single-instance-child.mjs", import.meta.url),
+);
+const singleInstanceProfile = mkdtempSync(
+  path.join(os.tmpdir(), "electron-hx-single-instance-"),
+);
 const request = {
   schemaVersion: "electron-hx.runtime-request@1",
   sequence: 7,
 };
 
 prepareWindowProof();
+app.setPath("userData", singleInstanceProfile);
+const firstInstanceLockHeld = requestSingleInstanceLockProof();
 
 process.on("unhandledRejection", (problem) => {
   console.error(problem);
@@ -42,9 +55,38 @@ function withTimeout(promise, label) {
   ]).finally(() => clearTimeout(timeout));
 }
 
+function requestSecondInstanceLock() {
+  return withTimeout(
+    new Promise((resolve, reject) => {
+      execFile(
+        process.execPath,
+        [`--user-data-dir=${singleInstanceProfile}`, secondInstancePath],
+        { timeout: 20_000 },
+        (error, stdout, stderr) => {
+          if (error !== null) {
+            reject(
+              new Error(
+                `second Electron process failed: ${error.message}\n${stderr}`,
+              ),
+            );
+            return;
+          }
+          resolve(stdout.trim());
+        },
+      );
+    }),
+    "second Electron single-instance lock proof",
+  );
+}
+
 async function runProof() {
   let window;
   try {
+    assert.equal(firstInstanceLockHeld, true);
+    assert.equal(
+      await requestSecondInstanceLock(),
+      "electron-hx-single-instance-lock:false",
+    );
     installRuntimeIpc();
     const utilityResultPromise = withTimeout(
       new Promise((resolve, reject) => {
@@ -131,7 +173,7 @@ async function runProof() {
     );
 
     process.stdout.write(
-      "Real Electron App, BrowserWindow, bridge, IPC, utility process, and parent port passed.\n",
+      "Real Electron App, single-instance lock, BrowserWindow, bridge, IPC, utility process, and parent port passed.\n",
     );
   } finally {
     if (window && !window.isDestroyed()) {
@@ -143,9 +185,13 @@ async function runProof() {
 app.whenReady().then(async () => {
   try {
     await runProof();
+    app.releaseSingleInstanceLock();
+    rmSync(singleInstanceProfile, { force: true, recursive: true });
     app.quit();
   } catch (error) {
     console.error(error);
+    if (firstInstanceLockHeld) app.releaseSingleInstanceLock();
+    rmSync(singleInstanceProfile, { force: true, recursive: true });
     app.exit(1);
   }
 });

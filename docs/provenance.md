@@ -74,3 +74,8 @@ storage rule, IPC contract, and user-facing behavior.
 Task `ehx-7ko` adds the exact Electron application-root call needed to turn the
 same Caffeine tracer into a packaged app. It replaces no source and adds no
 path policy; Electron remains the native API authority.
+
+Task `ehx-574` adds Electron's exact no-argument single-instance lock request.
+The neutral native fixture proves lock contention across two Electron processes
+that share one temporary user-data directory. Consumers retain all lifecycle,
+focus, command-line, and second-instance event policy.

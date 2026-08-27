@@ -4,8 +4,8 @@
   "license": "Proprietary",
   "tags": ["electron", "extern", "genes", "haxe", "typescript"],
   "description": "Typed Haxe externs for a closed Electron host boundary.",
-  "version": "0.3.0",
-  "releasenote": "Add exact App.getAppPath support for packaged renderer lookup.",
+  "version": "0.4.0",
+  "releasenote": "Add exact App.requestSingleInstanceLock support for consumer-owned lifecycle policy.",
   "contributors": ["fullofcaffeine"],
   "classPath": "src",
   "dependencies": {
