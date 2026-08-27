@@ -28,17 +28,32 @@ const secondInstancePath = fileURLToPath(
 const singleInstanceProfile = mkdtempSync(
   path.join(os.tmpdir(), "electron-hx-single-instance-"),
 );
+let cleanupComplete = false;
+let firstInstanceLockHeld = false;
 const request = {
   schemaVersion: "electron-hx.runtime-request@1",
   sequence: 7,
 };
 
+function cleanupSingleInstanceProof() {
+  if (cleanupComplete) return;
+  cleanupComplete = true;
+  try {
+    if (firstInstanceLockHeld) app.releaseSingleInstanceLock();
+  } finally {
+    rmSync(singleInstanceProfile, { force: true, recursive: true });
+  }
+}
+
+process.once("exit", cleanupSingleInstanceProof);
+
 prepareWindowProof();
 app.setPath("userData", singleInstanceProfile);
-const firstInstanceLockHeld = requestSingleInstanceLockProof();
+firstInstanceLockHeld = requestSingleInstanceLockProof();
 
 process.on("unhandledRejection", (problem) => {
   console.error(problem);
+  cleanupSingleInstanceProof();
   app.exit(1);
 });
 
@@ -185,13 +200,11 @@ async function runProof() {
 app.whenReady().then(async () => {
   try {
     await runProof();
-    app.releaseSingleInstanceLock();
-    rmSync(singleInstanceProfile, { force: true, recursive: true });
+    cleanupSingleInstanceProof();
     app.quit();
   } catch (error) {
     console.error(error);
-    if (firstInstanceLockHeld) app.releaseSingleInstanceLock();
-    rmSync(singleInstanceProfile, { force: true, recursive: true });
+    cleanupSingleInstanceProof();
     app.exit(1);
   }
 });
