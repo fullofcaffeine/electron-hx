@@ -12,6 +12,7 @@ owner authorized this private extraction through GameCarry Bead `gc-ea7.1`.
 - Reproducible Git archive SHA-256: `c4dd22e7888a1c5de0cf0516b46c004722147f45f07f7e602ad24f098fa7d8b5`
 - Package: `@gamecarry/electron-hx` version `0.0.0`, private
 - Source license: no license grant pending owner selection
+- Current license: the owner later selected the MIT license. See `LICENSE`.
 
 The extraction keeps the five source modules byte-identical:
 
