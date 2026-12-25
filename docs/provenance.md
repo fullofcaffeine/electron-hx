@@ -1,7 +1,7 @@
 # Source provenance
 
-electron-hx began as a product-neutral incubator in GameCarry. The repository
-owner authorized this private extraction through GameCarry Bead `gc-ea7.1`.
+electron-hx began as a product-neutral package in the GameCarry repository. The
+owner of both repositories approved the move to this repository.
 
 ## Accepted source
 
@@ -11,9 +11,8 @@ owner authorized this private extraction through GameCarry Bead `gc-ea7.1`.
 - Git tree: `1f01c8a8f45406181be409417dd769d6ed4a2b84`
 - Reproducible Git archive SHA-256: `c4dd22e7888a1c5de0cf0516b46c004722147f45f07f7e602ad24f098fa7d8b5`
 - Package: `@gamecarry/electron-hx` version `0.0.0`, private
-- Source license: no license grant pending owner selection
-
-The extraction keeps the five source modules byte-identical:
+- Source license: that revision contained no license grant
+- Current license: MIT, from electron-hx version `0.4.1` on. See `LICENSE`.
 
 From the GameCarry repository, this command reproduces the archive digest:
 
@@ -23,6 +22,8 @@ git archive --format=tar 0cddfd7b8a985749127fb93ba22cf11714036078 packages/elect
 
 The archive retains the `packages/electron-hx/` prefix. Git takes its file
 times from the named commit, so repeated archives have the same bytes.
+
+The extraction kept these five source modules byte-identical:
 
 | Source file                                | SHA-256                                                            |
 | ------------------------------------------ | ------------------------------------------------------------------ |
@@ -58,24 +59,18 @@ The repository bootstrap and neutral runtime fixture are extraction changes.
 They are not part of the accepted GameCarry subtree. GameCarry product policy
 and native application composition remain in GameCarry.
 
-## Caffeine second-consumer addition
+## Later additions
 
-Caffeine task `cafetera-4vzs.37.4` and electron-hx task `ehx-8dw` justify the
-additive 0.2 surface. The consumer baseline is Caffeine commit
-`8d86c4e3c9135ccd13c5958ce9da17115656385e`. Its Haxe-owned desktop tracer needs
-Electron application readiness, the private user-data root, one sandboxed
-window, local renderer loading, and explicit navigation denial.
+These externs were written in this repository. They are not copied from
+GameCarry or from another product. Electron's type declarations are the authority
+for each native API.
 
-The new externs are authored in this repository. They are not copied from
-GameCarry or Caffeine. Electron `43.3.0` declarations remain the native API
-authority. Caffeine owns every path, URL, option value, lifecycle decision,
-storage rule, IPC contract, and user-facing behavior.
+- Version `0.2.0` added application readiness, the user-data path, one window,
+  local page loading, and navigation denial. A second product needed them.
+- Version `0.3.0` added the exact Electron application-root call.
+- Version `0.4.0` added Electron's single-instance lock request without
+  arguments. The native fixture proves lock contention between two Electron
+  processes that share one temporary user-data directory.
 
-Task `ehx-7ko` adds the exact Electron application-root call needed to turn the
-same Caffeine tracer into a packaged app. It replaces no source and adds no
-path policy; Electron remains the native API authority.
-
-Task `ehx-574` adds Electron's exact no-argument single-instance lock request.
-The neutral native fixture proves lock contention across two Electron processes
-that share one temporary user-data directory. Consumers retain all lifecycle,
-focus, command-line, and second-instance event policy.
+Consumers own every path, URL, option value, storage rule, and IPC contract.
+They also own lifecycle, focus, command-line, and second-instance policy.

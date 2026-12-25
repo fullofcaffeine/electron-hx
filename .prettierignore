@@ -1,3 +1,5 @@
 # Beads rewrites these generated records to its own canonical bytes.
 .beads/config.yaml
 .beads/metadata.json
+# Copied from GameCarry. Keep the format of the source. See docs/GIT_HOOKS.md.
+tools/hooks/

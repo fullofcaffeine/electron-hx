@@ -2,7 +2,8 @@
 
 The repository-owned Beads database is the authority for tasks and shared
 library coordination. Every operation must go through the reviewed repository
-wrapper. Do not bypass it.
+wrapper. Do not bypass it. This directory is for the maintainers. Outside
+contributors do not need it.
 
 ## Required preflight
 
