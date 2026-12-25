@@ -1,4 +1,6 @@
-<!-- Logo: add the image here, above the title. -->
+<p align="center">
+  <img src="assets/logo.svg" alt="electron-hx logo: a desktop window with two parts that lock together" width="150" />
+</p>
 
 <h1 align="center">electron-hx</h1>
 

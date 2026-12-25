@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" role="img" aria-label="electron-hx: a desktop window with two parts that lock together">
+  <rect x="8" y="8" width="284" height="234" rx="26" fill="none" stroke="#64748b" stroke-width="16"/>
+  <path d="M8 50h284" stroke="#64748b" stroke-width="16"/>
+  <path d="M72 87h65v42h26a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8h-26v41H72a14 14 0 0 1-14-14V101a14 14 0 0 1 14-14z" fill="#2f81f7"/>
+  <path d="M153 87h75a14 14 0 0 1 14 14v89a14 14 0 0 1-14 14h-75v-25h12a22 22 0 0 0 22-22v-22a22 22 0 0 0-22-22h-12z" fill="#2dd4bf"/>
+</svg>
