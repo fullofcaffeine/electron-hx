@@ -4,8 +4,8 @@
   "license": "MIT",
   "tags": ["electron", "extern", "genes", "haxe", "typescript"],
   "description": "Typed Haxe externs for a closed Electron host boundary.",
-  "version": "0.4.0",
-  "releasenote": "Add exact App.requestSingleInstanceLock support for consumer-owned lifecycle policy.",
+  "version": "0.4.1",
+  "releasenote": "First release under the MIT license. No Haxe type changes.",
   "contributors": ["fullofcaffeine"],
   "classPath": "src",
   "dependencies": {

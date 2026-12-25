@@ -4,6 +4,9 @@ electron-hx is an open-source Haxe library for a small, typed Electron host
 surface.
 This repository owns the library. Consumer repositories own product behavior.
 
+Outside contributors do not need the Beads steps in this file. These steps are
+for the maintainers and their agents.
+
 ## Bootstrap
 
 Read this file before repository work. No closer instruction file exists.
@@ -36,8 +39,8 @@ acquisition. The wrapper is a compatibility gate, not a binary package manager.
 
 ## Ownership
 
-- electron-hx owns the exact `contextBridge`, `ipcMain`, `ipcRenderer`,
-  `utilityProcess`, and utility-worker `parentPort` externs.
+- electron-hx owns the exact `app`, `BrowserWindow`, `contextBridge`,
+  `ipcMain`, `ipcRenderer`, `utilityProcess`, and utility-worker `parentPort` externs.
 - Genes owns Haxe-to-TypeScript generation and JavaScript interop semantics.
 - Electron owns native runtime behavior and native type declarations.
 - Consumers own bridge names, channels, commands, authorization, window policy,
@@ -47,8 +50,8 @@ acquisition. The wrapper is a compatibility gate, not a binary package manager.
 
 Do not add a router, raw renderer IPC, product identifier, or universal desktop
 abstraction. Add an Electron API only after a real consumer proves the need.
-Keep `App`, `BrowserWindow`, protocol, and session externs out of the 0.1
-surface. A consumer must propose and prove each later addition separately.
+Keep protocol and session externs out of the current surface. A consumer must
+propose and prove each later addition separately.
 
 ## Haxe and interop
 
@@ -79,8 +82,11 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-Hosted CI is optional for this repository. Local exact-head evidence is
-required. Record the command, runtime versions, commit, and result in Beads and
+`pnpm install` turns on the Git hooks in `.githooks/`. They run a secret scan and
+a file policy. Do not bypass a finding. See `docs/GIT_HOOKS.md`.
+
+Hosted CI runs the same gate and the secret scan. Local exact-head evidence is
+also required. Record the command, runtime versions, commit, and result in Beads and
 the pull request.
 
 The real Electron fixture must keep `contextIsolation: true`,
