@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@types/node": "22.20.1",
-    "electron": "43.3.0",
+    "electron": "43.10.1",
     "esbuild": "0.28.2",
     "lix": "15.12.4",
     "prettier": "3.6.2",
